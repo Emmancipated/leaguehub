@@ -1,13 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f7f8;
-  --foreground: #102a43;
+  --background: #f2f2f2;
+  --foreground: #101828;
+  --app-primary: #4296f6;
+  --app-primary-dark: #101828;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-app-primary: var(--app-primary);
+  --color-app-primary-dark: var(--app-primary-dark);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -15,7 +19,8 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), sans-serif;
+  /* font-family: var(--font-geist-sans), sans-serif; */
+  font-family: var(--font-inter), sans-serif;
 }
 
 ::selection {

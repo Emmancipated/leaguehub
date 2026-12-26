@@ -8,6 +8,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { FilteredFixtures } from "@/components/public/fixtures-list";
 
 type Props = {
   params: Promise<{
@@ -194,9 +195,7 @@ export default async function PublicFixturesPage({ params }: Props) {
             {upcomingCount}
           </p>
 
-          <p className="mt-1 text-sm text-slate-500">
-            Scheduled or postponed
-          </p>
+          <p className="mt-1 text-sm text-slate-500">Scheduled or postponed</p>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -236,13 +235,19 @@ export default async function PublicFixturesPage({ params }: Props) {
           </h2>
 
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
-            Fixtures will appear here once the tournament administrator
-            creates or generates the competition schedule.
+            Fixtures will appear here once the tournament administrator creates
+            or generates the competition schedule.
           </p>
         </section>
       )}
 
       {/* Fixtures grouped by round */}
+      {/* <FilteredFixtures
+        matches={tournament.matches}
+        tournamentName={tournament.name}
+        slug={tournament.slug}
+      /> */}
+
       {Array.from(rounds.entries()).map(([round, matches]) => (
         <section
           key={String(round)}
@@ -317,10 +322,10 @@ export default async function PublicFixturesPage({ params }: Props) {
                             className="h-full w-full rounded-full object-cover"
                           />
                         ) : (
-                          match.homeTeam.shortName
+                          (match.homeTeam.shortName
                             ?.slice(0, 3)
                             .toUpperCase() ??
-                            match.homeTeam.name.slice(0, 2).toUpperCase()
+                          match.homeTeam.name.slice(0, 2).toUpperCase())
                         )}
                       </div>
                     </div>
@@ -383,10 +388,10 @@ export default async function PublicFixturesPage({ params }: Props) {
                             className="h-full w-full rounded-full object-cover"
                           />
                         ) : (
-                          match.awayTeam.shortName
+                          (match.awayTeam.shortName
                             ?.slice(0, 3)
                             .toUpperCase() ??
-                            match.awayTeam.name.slice(0, 2).toUpperCase()
+                          match.awayTeam.name.slice(0, 2).toUpperCase())
                         )}
                       </div>
 
