@@ -61,34 +61,27 @@ export function TournamentHeader({ tournament }: TournamentHeaderProps) {
   const endDate = formatDate(tournament.endDate);
 
   return (
-    <header className="relative overflow-hidden bg-[#102a43] text-white">
-      <div className="absolute inset-y-0 right-0 w-1/2 bg-[#1f4e68] opacity-40 [clip-path:polygon(30%_0,100%_0,100%_100%,0_100%)]" />
+    <header className="relative isolate overflow-hidden text-white">
+      {/* Background image */}
+      <div
+        className="absolute inset-0 -z-20 bg-cover bg-center"
+        style={{
+          backgroundImage: "url('/header_image.png')",
+        }}
+      />
+
+      {/* Dark overlay for readability */}
+      {/* <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071827]/95 via-[#102a43]/85 to-[#102a43]/60" /> */}
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex min-h-[220px] flex-col justify-between gap-8 py-6 sm:py-8">
-          <div className="flex items-center justify-between">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-white/80 transition hover:text-white"
-            >
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#f6b4a6] text-[#102a43]">
-                <Trophy className="h-4 w-4" />
-              </span>
-              LeagueHub
-            </Link>
-
-            <span className="hidden text-xs font-semibold uppercase tracking-[0.2em] text-white/45 sm:block">
-              Official tournament hub
-            </span>
-          </div>
-
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-3">
               <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-5xl">
                 {tournament.name}
               </h1>
 
-              <span
+              {/* <span
                 className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ring-inset ${getStatusClasses(
                   tournament.status,
                 )}`}
@@ -98,17 +91,11 @@ export function TournamentHeader({ tournament }: TournamentHeaderProps) {
                 )}
 
                 {getStatusLabel(tournament.status)}
-              </span>
+              </span> */}
             </div>
 
-            {tournament.description && (
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-white/70 sm:text-base">
-                {tournament.description}
-              </p>
-            )}
-
             {(startDate || endDate) && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-white/60">
+              <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-white/70 font-medium">
                 <CalendarDays className="h-4 w-4" />
 
                 <span>
@@ -119,6 +106,12 @@ export function TournamentHeader({ tournament }: TournamentHeaderProps) {
                       : endDate}
                 </span>
               </div>
+            )}
+
+            {tournament.description && (
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-white/80 sm:text-base">
+                {tournament.description}
+              </p>
             )}
           </div>
         </div>

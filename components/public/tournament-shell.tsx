@@ -20,7 +20,7 @@ export function TournamentShell({
   children,
 }: TournamentShellProps) {
   return (
-    <div className="min-h-screen bg-[#f4f7f8] text-[#102a43]">
+    <div className="min-h-screen bg-[#f2f2f2] text-[#102a43]">
       <TournamentHeader tournament={tournament} />
 
       <TournamentNav slug={tournament.slug} />

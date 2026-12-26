@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, CalendarDays, Trophy, Users } from "lucide-react";
+import {
+  Grid2X2,
+  CalendarMinus2,
+  ListOrdered,
+  UserRoundGroup,
+  ChartNoAxesCombined,
+} from "lucide-react";
 
 type TournamentNavProps = {
   slug: string;
@@ -12,22 +18,27 @@ const navigation = [
   {
     label: "Overview",
     path: "",
-    icon: Home,
+    icon: Grid2X2,
   },
   {
-    label: "Fixtures",
+    label: "Fixtures & Results",
     path: "/fixtures",
-    icon: CalendarDays,
+    icon: CalendarMinus2,
   },
   {
     label: "Standings",
     path: "/standings",
-    icon: Trophy,
+    icon: ListOrdered,
   },
   {
     label: "Teams",
     path: "/teams",
-    icon: Users,
+    icon: UserRoundGroup,
+  },
+  {
+    label: "Stats",
+    path: "/stats",
+    icon: ChartNoAxesCombined,
   },
 ];
 
@@ -37,10 +48,10 @@ export function TournamentNav({ slug }: TournamentNavProps) {
   return (
     <nav
       aria-label="Tournament navigation"
-      className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 shadow-[0_4px_18px_rgba(16,42,67,0.06)] backdrop-blur"
+      className="sticky top-0 z-30 mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-6 lg:py-8"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="p-3 border-[#E5E7EB] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] backdrop-blur rounded-xl w-full max-w-170">
+        <div className="flex overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden">
           {navigation.map((item) => {
             const href = `/tournaments/${slug}${item.path}`;
 
@@ -56,19 +67,15 @@ export function TournamentNav({ slug }: TournamentNavProps) {
                 key={item.label}
                 href={href}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative flex shrink-0 items-center gap-2 px-3 py-3.5 text-sm font-semibold transition sm:px-5 ${
+                className={`relative flex shrink-0 items-center gap-2 p-3 text-sm font-medium transition sm:px-5 rounded-[14px] ${
                   isActive
-                    ? "text-[#102a43]"
-                    : "text-slate-500 hover:text-[#102a43]"
+                    ? "text-white bg-app-primary border-2 border-[#BEDBFF] "
+                    : "text-app-primary-dark hover:text-[#102a43]"
                 }`}
               >
                 <Icon className="h-4 w-4" />
 
                 {item.label}
-
-                {isActive && (
-                  <span className="absolute inset-x-3 bottom-0 h-1 rounded-t-full bg-[#ef806d] sm:inset-x-5" />
-                )}
               </Link>
             );
           })}
