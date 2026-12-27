@@ -192,7 +192,7 @@ export type StandingRow = {
   points: number;
 };
 
-export async function getStandings(tournamentId: string) {
+export async function getStandings(tournamentId: string, until?: Date) {
   const tournament = await prisma.tournament.findUnique({
     where: {
       id: tournamentId,
@@ -210,12 +210,14 @@ export async function getStandings(tournamentId: string) {
       matches: {
         where: {
           status: "COMPLETED",
+          ...(until ? { scheduledAt: { lte: until } } : {}),
         },
         select: {
           homeTeamId: true,
           awayTeamId: true,
           homeScore: true,
           awayScore: true,
+          scheduledAt: true,
         },
       },
     },

@@ -85,25 +85,29 @@ export default async function PublicTeamsPage({ params }: Props) {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {teams.map((team) => {
-            const initials = team.shortName
-              ? team.shortName.slice(0, 3).toUpperCase()
-              : team.name.slice(0, 2).toUpperCase();
-
             return (
               <Link
                 key={team.id}
                 href={`/tournaments/${tournament.slug}/teams/${team.id}`}
                 className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:bg-slate-50 hover:shadow-md"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fff0ed] text-xl font-bold text-[#c85d4e]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-100">
                   {team.logoUrl ? (
                     <img
                       src={team.logoUrl}
                       alt={team.name}
-                      className="h-full w-full rounded-xl object-cover"
+                      className="h-full w-full object-cover"
+                      loading="lazy"
                     />
                   ) : (
-                    initials
+                    <img
+                      src={`https://ui-avatars.com/api/?name=${encodeURIComponent(
+                        team.shortName || team.name.slice(0, 2),
+                      )}&background=4296f6&color=fff&bold=true`}
+                      alt={`${team.name} logo`}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
                   )}
                 </div>
 

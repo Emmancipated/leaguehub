@@ -3,11 +3,16 @@ import Link from "next/link";
 import { ChevronLeft, Trophy, UserRound } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getTeam } from "@/server/tournaments/team.service";
+import { TeamNav } from "@/components/public/team-nav";
+import { DateStripBar } from "@/components/public/date-strip";
 
 type Props = {
   params: Promise<{
     slug: string;
     teamId: string;
+  }>;
+  searchParams: Promise<{
+    date?: string;
   }>;
 };
 
@@ -39,8 +44,14 @@ function playerStatusLabel(status: string) {
   }
 }
 
-export default async function PublicTeamPage({ params }: Props) {
+export default async function PublicTeamPage({
+  params,
+  searchParams,
+}: Props) {
   const { slug, teamId } = await params;
+  const { date: dateParam } = await searchParams;
+
+  const selectedDate = dateParam ? new Date(dateParam) : null;
 
   const tournament = await prisma.tournament.findUnique({
     where: {
@@ -67,7 +78,16 @@ export default async function PublicTeamPage({ params }: Props) {
   const groupLabel = team.group?.code ?? team.group?.name;
 
   return (
-    <section className="space-y-6">
+    <>
+      {/* Team tab navigator */}
+      <TeamNav slug={slug} teamId={teamId} />
+
+      {/* Date strip bar */}
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <DateStripBar value={selectedDate} className="" />
+      </div>
+
+      <section className="space-y-6">
       {/* Section label */}
       <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
         <Trophy className="h-4 w-4" />
@@ -183,6 +203,7 @@ export default async function PublicTeamPage({ params }: Props) {
           </div>
         </div>
       )}
-    </section>
+      </section>
+    </>
   );
 }

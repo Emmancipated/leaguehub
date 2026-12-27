@@ -35,7 +35,7 @@ export function AllRoundsToggle({
       role="switch"
       aria-checked={allRounds}
       onClick={handleToggle}
-      className={`inline-flex items-center gap-3 rounded-xl bg-white px-4 py-3 shadow-sm transition-opacity hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+      className={`min-w-35 md:min-w-43 inline-flex items-center gap-3 rounded-xl bg-white px-4 py-3 shadow-sm transition-opacity hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
         className ?? ""
       } `}
     >
