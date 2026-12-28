@@ -43,7 +43,7 @@ export function TeamNav({ slug, teamId }: TeamNavProps) {
   return (
     <nav
       aria-label="Team navigation"
-      className="sticky top-0 z-30 mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-6 lg:py-8"
+      className="sticky top-0 z-30 max-w-80 md:max-w-125 py-4 sm:py-6 lg:py-8"
     >
       <div className="p-3 border-[#E5E7EB] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] backdrop-blur rounded-xl w-full max-w-170">
         <div className="flex overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden">

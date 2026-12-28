@@ -539,7 +539,7 @@ export default async function PublicTournamentPage({
       </section>
 
       {/* Standings, Leaderboard, Form */}
-      <section className="grid gap-6 lg:grid-cols-3 h-[600px]">
+      <section className="grid gap-6 lg:grid-cols-3 lg:h-150">
         {/* Standings */}
         <div className="h-full flex flex-col">
           <h4 className="font-semibold text-app-primary-dark mb-3 flex justify-between items-center">
@@ -716,7 +716,7 @@ export default async function PublicTournamentPage({
             <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-[#E5E7EB]">
               <div className="px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition">
                 <div className="flex items-center gap-3">
-                  <div className="text-center min-w-[24px]">
+                  <div className="text-center min-w-6">
                     <span className="text-xs font-bold text-slate-600"></span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -745,7 +745,7 @@ export default async function PublicTournamentPage({
                       className="px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="text-center min-w-[24px]">
+                        <div className="text-center min-w-6">
                           <span className="text-xs font-bold text-slate-600">
                             {i + 1}
                           </span>
@@ -786,78 +786,6 @@ export default async function PublicTournamentPage({
           </div>
         </div>
       </section>
-
-      {/* Live matches */}
-      {/* {liveMatches.length > 0 && (
-        <section className="overflow-hidden rounded-2xl border border-red-200 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-red-100 bg-red-50/50 px-5 py-4 sm:px-6">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-red-600" />
-                <h2 className="font-semibold text-slate-950">Live matches</h2>
-              </div>
-
-              <p className="mt-1 text-sm text-slate-500">
-                Matches currently in progress
-              </p>
-            </div>
-
-            <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700">
-              LIVE
-            </span>
-          </div>
-
-          <div className="divide-y divide-slate-100">
-            {liveMatches.map((match) => (
-              <Link
-                key={match.id}
-                href={`/tournaments/${tournament.slug}/matches/${match.id}`}
-                className="block px-5 py-5 transition hover:bg-slate-50 sm:px-6"
-              >
-                <div className="mb-4 flex items-center justify-between text-xs text-slate-400">
-                  <span>Round {match.roundNumber ?? "—"}</span>
-
-                  <span className="font-semibold text-red-600">
-                    {getMatchStatusLabel(match.status)}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-                  <p className="text-right text-sm font-semibold text-slate-900">
-                    {match.homeTeam.name}
-                  </p>
-
-                  <div className="rounded-xl bg-slate-100 px-4 py-2 text-lg font-bold">
-                    {(() => {
-                      const scoreClasses = getScoreClasses(
-                        match.homeScore,
-                        match.awayScore,
-                      );
-
-                      return (
-                        <>
-                          <span className={scoreClasses.home}>
-                            {match.homeScore}
-                          </span>
-                          <span className="mx-1 text-slate-500">-</span>
-                          <span className={scoreClasses.away}>
-                            {match.awayScore}
-                          </span>
-                        </>
-                      );
-                    })()}
-                  </div>
-
-                  <p className="text-sm font-semibold text-slate-900">
-                    {match.awayTeam.name}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )} */}
-
       {/* Tournament dates */}
       <section className="rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="border-b border-slate-100 px-5 py-5 sm:px-6">
@@ -891,167 +819,3 @@ export default async function PublicTournamentPage({
     </div>
   );
 }
-
-// {/* Matches + teams */}
-// <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
-//   {/* Matches */}
-//   <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-//     <div className="flex items-center justify-between border-b border-slate-100 px-5 py-5 sm:px-6">
-//       <div>
-//         <h2 className="font-semibold text-slate-950">Matches</h2>
-
-//         <p className="mt-1 text-sm text-slate-500">
-//           Recent results and upcoming fixtures
-//         </p>
-//       </div>
-
-//       <Link
-//         href={`/tournaments/${tournament.slug}/fixtures`}
-//         className="inline-flex items-center gap-1 text-sm font-semibold text-slate-900 hover:text-slate-600"
-//       >
-//         View all
-//         <ChevronRight className="h-4 w-4" />
-//       </Link>
-//     </div>
-
-//     {displayedMatches.length === 0 ? (
-//       <div className="px-6 py-14 text-center">
-//         <CalendarDays className="mx-auto h-8 w-8 text-slate-300" />
-
-//         <p className="mt-3 text-sm font-semibold text-slate-700">
-//           No matches yet
-//         </p>
-
-//         <p className="mt-1 text-sm text-slate-500">
-//           Fixtures will appear here once they are generated.
-//         </p>
-//       </div>
-//     ) : (
-//       <div className="divide-y divide-slate-100">
-//         {displayedMatches.map((match) => (
-//           <Link
-//             key={match.id}
-//             href={`/tournaments/${tournament.slug}/matches/${match.id}`}
-//             className="block px-5 py-5 transition hover:bg-slate-50 sm:px-6"
-//           >
-//             <div className="mb-3 flex items-center justify-between text-xs text-slate-400">
-//               <span>
-//                 Round {match.roundNumber ?? "—"}
-//                 {match.matchNumber ? ` • Match ${match.matchNumber}` : ""}
-//               </span>
-
-//               <span
-//                 className={
-//                   match.status === "LIVE" || match.status === "HALF_TIME"
-//                     ? "font-semibold text-red-600"
-//                     : "font-medium"
-//                 }
-//               >
-//                 {getMatchStatusLabel(match.status)}
-//               </span>
-//             </div>
-
-//             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-//               <p className="text-right text-sm font-semibold text-slate-900">
-//                 {match.homeTeam.name}
-//               </p>
-
-//               <div className="min-w-19 text-center">
-//                 {match.status === "SCHEDULED" ||
-//                 match.status === "POSTPONED" ? (
-//                   <span className="text-sm font-semibold text-slate-400">
-//                     VS
-//                   </span>
-//                 ) : (
-//                   <span className="text-lg font-bold">
-//                     {(() => {
-//                       const scoreClasses = getScoreClasses(
-//                         match.homeScore,
-//                         match.awayScore,
-//                       );
-
-//                       return (
-//                         <>
-//                           <span className={scoreClasses.home}>
-//                             {match.homeScore}
-//                           </span>
-//                           <span className="mx-1 text-slate-400">-</span>
-//                           <span className={scoreClasses.away}>
-//                             {match.awayScore}
-//                           </span>
-//                         </>
-//                       );
-//                     })()}
-//                   </span>
-//                 )}
-//               </div>
-
-//               <p className="text-sm font-semibold text-slate-900">
-//                 {match.awayTeam.name}
-//               </p>
-//             </div>
-
-//             {match.scheduledAt && (
-//               <p className="mt-3 text-center text-xs text-slate-500">
-//                 {formatMatchDate(match.scheduledAt)}
-//               </p>
-//             )}
-//           </Link>
-//         ))}
-//       </div>
-//     )}
-//   </section>
-
-//   {/* Teams */}
-//   <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-//     <div className="flex items-center justify-between border-b border-slate-100 px-5 py-5">
-//       <div>
-//         <h2 className="font-semibold text-slate-950">Teams</h2>
-
-//         <p className="mt-1 text-sm text-slate-500">Participating teams</p>
-//       </div>
-
-//       <Link
-//         href={`/tournaments/${tournament.slug}/teams`}
-//         className="text-sm font-semibold text-slate-900 hover:text-slate-600"
-//       >
-//         View all
-//       </Link>
-//     </div>
-
-//     {tournament.teams.length === 0 ? (
-//       <div className="px-5 py-8">
-//         <p className="text-sm text-slate-500">No teams registered yet.</p>
-//       </div>
-//     ) : (
-//       <div className="divide-y divide-slate-100">
-//         {tournament.teams.slice(0, 6).map((team) => (
-//           <Link
-//             key={team.id}
-//             href={`/tournaments/${tournament.slug}/teams/${team.id}`}
-//             className="flex items-center gap-3 px-5 py-3.5 transition hover:bg-slate-50"
-//           >
-//             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600">
-//               {team.logoUrl ? (
-//                 <img
-//                   src={team.logoUrl}
-//                   alt={team.name}
-//                   className="h-full w-full rounded-full object-cover"
-//                 />
-//               ) : (
-//                 (team.shortName?.slice(0, 3).toUpperCase() ??
-//                 team.name.slice(0, 2).toUpperCase())
-//               )}
-//             </div>
-
-//             <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-900">
-//               {team.name}
-//             </span>
-
-//             <ChevronRight className="h-4 w-4 shrink-0 text-slate-300" />
-//           </Link>
-//         ))}
-//       </div>
-//     )}
-//   </section>
-// </div>
