@@ -151,6 +151,7 @@ export async function POST(request: NextRequest, { params }: Params) {
         firstName,
         lastName,
         displayName: body.displayName?.trim() || null,
+        position: body.position?.trim() || null,
         jerseyNumber:
           body.jerseyNumber !== undefined && body.jerseyNumber !== ""
             ? Number(body.jerseyNumber)

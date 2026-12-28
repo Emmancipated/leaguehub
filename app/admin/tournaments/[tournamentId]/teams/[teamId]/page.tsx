@@ -39,14 +39,14 @@ export default async function TeamPage({ params }: Props) {
         },
       },
       managers: true,
-      _count: {
-        select: {
-          players: true,
-          managers: true,
-          homeMatches: true,
-          awayMatches: true,
-        },
-      },
+_count: {
+         select: {
+           players: { where: { isActive: true } },
+           managers: true,
+           homeMatches: true,
+           awayMatches: true,
+         },
+       },
     },
   });
 
