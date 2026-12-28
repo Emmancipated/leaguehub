@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 export type BulkPlayerRow = {
   firstName: string;
   lastName: string;
+  position?: string | null;
   displayName?: string | null;
   jerseyNumber?: number | null;
   dateOfBirth?: string | null;
@@ -87,6 +88,7 @@ export async function bulkRegisterPlayers(
             tournamentId,
             firstName: row.firstName,
             lastName: row.lastName,
+            position: row.position || null,
             displayName: row.displayName || null,
             jerseyNumber: row.jerseyNumber ?? null,
             dateOfBirth: row.dateOfBirth

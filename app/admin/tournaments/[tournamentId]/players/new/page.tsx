@@ -22,6 +22,7 @@ export default function NewPlayerPage() {
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [position, setPosition] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [jerseyNumber, setJerseyNumber] = useState("");
   const [dateOfBirth, setDateOfBirth] = useState("");
@@ -79,6 +80,7 @@ export default function NewPlayerPage() {
             teamId: teamId || null,
             firstName,
             lastName,
+            position,
             displayName,
             jerseyNumber: jerseyNumber
               ? Number(jerseyNumber)
@@ -181,6 +183,13 @@ export default function NewPlayerPage() {
                 required
               />
             </div>
+
+            <Field
+              label="Position"
+              value={position}
+              onChange={setPosition}
+              placeholder="e.g. GK, DF, MF, FW"
+            />
 
             <Field
               label="Display name"

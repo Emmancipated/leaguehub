@@ -24,6 +24,7 @@ export async function POST(
 
     const firstName = String(body.firstName ?? "").trim();
     const lastName = String(body.lastName ?? "").trim();
+    const position = String(body.position ?? "").trim() || null;
     const teamId = body.teamId ? String(body.teamId) : null;
 
     if (!firstName || !lastName) {
@@ -89,6 +90,7 @@ export async function POST(
           tournamentId,
           firstName,
           lastName,
+          position,
           displayName: body.displayName?.trim() || null,
           jerseyNumber:
             body.jerseyNumber !== null &&

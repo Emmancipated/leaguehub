@@ -53,6 +53,7 @@ export async function POST(
     const jerseyNumberIdx = header.indexOf("jerseynumber");
     const dateOfBirthIdx = header.indexOf("dateofbirth");
     const phoneNumberIdx = header.indexOf("phonenumber");
+    const positionIdx = header.indexOf("position");
     const teamIdx = header.indexOf("team");
 
     const tournament = await prisma.tournament.findUnique({
@@ -89,6 +90,10 @@ export async function POST(
       jerseyNumber:
         jerseyNumberIdx !== -1 && (row[jerseyNumberIdx] ?? "").trim()
           ? Number(row[jerseyNumberIdx])
+          : null,
+      position:
+        positionIdx !== -1 && (row[positionIdx] ?? "").trim()
+          ? (row[positionIdx] ?? "").trim()
           : null,
       dateOfBirth:
         dateOfBirthIdx !== -1 && (row[dateOfBirthIdx] ?? "").trim()
