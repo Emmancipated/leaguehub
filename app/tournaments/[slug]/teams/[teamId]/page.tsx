@@ -144,6 +144,15 @@ export default async function PublicTeamPage({ params, searchParams }: Props) {
     return scorerMap.get(name)!;
   };
 
+  for (const tp of players) {
+    if (tp.player) {
+      getOrCreate(
+        `${tp.player.firstName} ${tp.player.lastName}`,
+        tp.player.position ?? null,
+      );
+    }
+  }
+
   for (const e of goalEvents) {
     const playerName = e.player
       ? `${e.player.firstName} ${e.player.lastName}`
